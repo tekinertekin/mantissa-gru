@@ -83,16 +83,18 @@ the mean of two seeds.
 **Against PyTorch**, one epoch, 256 units, the same initial weights and batches, five
 seeds:
 
-| engine | peak memory | test loss |
-|---|--:|--:|
-| mantissa | 66 MiB | 1.618 ± 0.002 |
-| this package's numpy backend | 69 MiB | 1.618 ± 0.002 |
-| PyTorch 2.8 | 197 MiB | 1.618 ± 0.002 |
+| engine | one epoch | peak memory | test loss |
+|---|--:|--:|--:|
+| mantissa | **2.7 s** | **65 MiB** | 1.652 ± 0.007 |
+| this package's numpy backend | 5.5 s | 70 MiB | 1.652 ± 0.007 |
+| PyTorch 2.8 | 6.5 s | 296 MiB | 1.652 ± 0.007 |
 
-That run used a rate of 0.008. Over eight epochs the rate is too high for this size: the
-loss climbs again from the fourth epoch on, here and in PyTorch alike.
+Apple M4, learning rate 0.004, each run a process of its own in random order;
+`python -m bench.speed` repeats it.
 
-`python -m bench.speed` also times the three.
+A rate of 0.008 is better for a single epoch (1.618 in all three engines), but over eight
+epochs it is too high for 256 units: the loss climbs again from the fourth epoch on, here
+and in PyTorch alike.
 
 ## References
 
