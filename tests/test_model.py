@@ -30,6 +30,12 @@ def test_same_seed_same_model():
     np.testing.assert_array_equal(a.generate([0], 20, seed=1), b.generate([0], 20, seed=1))
 
 
+def test_fit_takes_the_arguments_of_the_simple_network():
+    a = small().fit(ABC, 2, 4, 7, 0.01, 0.5)
+    b = small().fit(ABC, epochs=2, batch_size=4, seq_len=7, lr=0.01, clip=0.5)
+    np.testing.assert_array_equal(a.layers[1].U, b.layers[1].U)
+
+
 def test_an_old_engine_is_named(monkeypatch):
     import mantissa
     monkeypatch.delattr(mantissa.Session, "gru_forward")

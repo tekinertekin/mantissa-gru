@@ -23,7 +23,7 @@ class LanguageModel(mantissa_rnn.LanguageModel):
                                "run: pip install --upgrade mantissa-core")
 
     def fit(self, tokens, epochs: int = 1, batch_size: int = 32, seq_len: int = 64,
-            lr: float = 0.004, **kwargs):
+            lr: float = 0.004, *args, **kwargs):
         """As in mantissa-rnn, with half its learning rate: at 0.008 a GRU of 256 units
         learns faster at first and falls apart in the fifth epoch."""
-        return super().fit(tokens, epochs, batch_size, seq_len, lr, **kwargs)
+        return super().fit(tokens, epochs, batch_size, seq_len, lr, *args, **kwargs)
