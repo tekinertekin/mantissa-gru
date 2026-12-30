@@ -23,14 +23,12 @@ the cell.
 
 ## Install
 
-Not on PyPI yet. Clone [mantissa](https://github.com/tekinertekin/mantissa),
-[mantissa-nn](https://github.com/tekinertekin/mantissa-nn), mantissa-rnn and this repo
-side by side, then
-
 ```sh
-make -C mantissa lib
-pip install -e mantissa-nn -e mantissa-rnn -e mantissa-gru
+pip install mantissa-gru
 ```
+
+This pulls [mantissa-core](https://github.com/tekinertekin/mantissa), the C engine, as a
+prebuilt wheel. The benchmark also needs PyTorch and a checkout of this repository.
 
 ## Quickstart
 
