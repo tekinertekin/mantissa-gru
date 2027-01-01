@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mantissa-gru"
-version = "0.1.0"
+version = "0.2.0"
 description = "A gated recurrent unit (GRU) and a character-level language model on the mantissa C engine"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -14,8 +14,8 @@ dependencies = [
     "numpy>=1.20",
     # The language model, embeddings and text tools come from mantissa-rnn, which
     # pulls mantissa-nn and the engine.
-    "mantissa-rnn>=0.1.0",
-    "mantissa-core>=0.2.13",
+    "mantissa-rnn>=0.2.0",
+    "mantissa-core>=0.3.0",
 ]
 
 [project.optional-dependencies]
