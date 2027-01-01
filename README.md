@@ -61,7 +61,8 @@ layer over `(steps, batch, features)` arrays.
 - **The inputs of all steps are known beforehand**, so their three products run as one
   batch over the whole sequence. Only the product with the state is done step by step.
 - **Backward** walks the steps in reverse inside the memory of the gates. The weight
-  gradients are two dense backward passes at the end, one for `W` and one for `U`.
+  gradient of `U` is summed every 256 rows on the way, so the products behind it need not be
+  kept for the whole sequence; the one of `W` is a dense backward pass at the end.
 
 ## Results
 
@@ -83,9 +84,9 @@ seeds:
 
 | engine | one epoch | peak memory | test loss |
 |---|--:|--:|--:|
-| mantissa | **2.7 s** | **65 MiB** | 1.652 ± 0.007 |
-| this package's numpy backend | 5.5 s | 70 MiB | 1.652 ± 0.007 |
-| PyTorch 2.8 | 6.5 s | 296 MiB | 1.652 ± 0.007 |
+| mantissa | **1.6 s** | **56 MiB** | 1.652 ± 0.007 |
+| this package's numpy backend | 6.0 s | 65 MiB | 1.652 ± 0.007 |
+| PyTorch 2.8 | 5.6 s | 314 MiB | 1.652 ± 0.007 |
 
 Apple M4, learning rate 0.004, each run a process of its own in random order;
 `python -m bench.speed` repeats it.
