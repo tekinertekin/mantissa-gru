@@ -86,7 +86,9 @@ seeds:
 |---|--:|--:|--:|
 | mantissa | **1.6 s** | **56 MiB** | 1.652 ± 0.007 |
 | this package's numpy backend | 6.0 s | 65 MiB | 1.652 ± 0.007 |
-| PyTorch 2.8 | 5.6 s | 314 MiB | 1.652 ± 0.007 |
+| PyTorch 2.8 | 5.6 s | 313 MiB | 1.652 ± 0.007 |
+
+![One epoch, peak memory and test loss of the three engines](https://raw.githubusercontent.com/tekinertekin/mantissa-gru/main/assets/benchmark.png)
 
 Apple M4, learning rate 0.004, each run a process of its own in random order;
 `python -m bench.speed` repeats it.
