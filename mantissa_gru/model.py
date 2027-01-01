@@ -19,7 +19,7 @@ class LanguageModel(mantissa_rnn.LanguageModel):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if not hasattr(self._backend, "gru_forward"):
-            raise RuntimeError("mantissa >= 0.2.13 required for GRU layers — "
+            raise RuntimeError("mantissa >= 0.3.0 required for GRU layers — "
                                "run: pip install --upgrade mantissa-core")
 
     def fit(self, tokens, epochs: int = 1, batch_size: int = 32, seq_len: int = 64,

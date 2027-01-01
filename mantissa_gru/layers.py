@@ -36,7 +36,7 @@ class GRU(Layer):
     def __init__(self, units: int):
         super().__init__()
         self.units = int(units)
-        self._states, self._a, self._b = Scratch(), Scratch(), Scratch()
+        self._states, self._gates, self._m = Scratch(), Scratch(), Scratch()
 
     def build(self, in_shape, rng):
         self.in_shape = tuple(in_shape)
@@ -62,8 +62,8 @@ class GRU(Layer):
         X = np.ascontiguousarray(X)
         S = self._states.get((steps + 1, n, u))          # S[t] is the state before step t
         S[0] = 0 if self.state is None or len(self.state) != n else self.state
-        backend.gru_forward(self.W, self.U, self.b, X, S, self._a.get((steps, n, 3 * u)),
-                            self._b.get((steps, n, 3 * u)), steps, n, d, u)
+        backend.gru_forward(self.W, self.U, self.b, X, S, self._gates.get((steps, n, 3 * u)),
+                            self._m.get((steps, n, u)), steps, n, d, u)
         self._X = X if train else None
         self.state = S[steps].copy()
         return S[1:]
@@ -76,16 +76,13 @@ class GRU(Layer):
         steps, n, d = X.shape
         u, rows = self.units, steps * n
         S = self._states.get((steps + 1, n, u))
-        dA, dB = self._a.get((steps, n, 3 * u)), self._b.get((steps, n, 3 * u))
-        backend.gru_backward(self.U, S, np.ascontiguousarray(dY), dA, dB, steps, n, u)
+        dA = self._gates.get((steps, n, 3 * u))
+        backend.gru_backward(self.U, S, np.ascontiguousarray(dY), dA,
+                             self._m.get((steps, n, u)), self.dU, steps, n, u)
 
-        # Two dense layers without activation: X -> A and the states before each step -> B.
         dX = self._dx.get((steps, n, d)) if need_dx else None
         flat = dA.reshape(rows, 3 * u)
         backend.linear_backward_batch(
             self.W, X.reshape(rows, d), flat, flat, self.dW, self.db,
             None if dX is None else dX.reshape(rows, d), rows, 3 * u, d, IDENTITY)
-        flat = dB.reshape(rows, 3 * u)
-        backend.linear_backward_batch(self.U, S[:steps].reshape(rows, u), flat, flat, self.dU,
-                                      None, None, rows, 3 * u, u, IDENTITY)
         return dX

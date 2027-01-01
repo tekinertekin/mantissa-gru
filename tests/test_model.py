@@ -39,5 +39,5 @@ def test_fit_takes_the_arguments_of_the_simple_network():
 def test_an_old_engine_is_named(monkeypatch):
     import mantissa
     monkeypatch.delattr(mantissa.Session, "gru_forward")
-    with pytest.raises(RuntimeError, match="0.2.13"):
+    with pytest.raises(RuntimeError, match="0.3.0"):
         small()
